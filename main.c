@@ -32,7 +32,7 @@ int main() {
 
     printf("\nRoot: %.10f\n", root);
     printf("Iterations: %d\n", iterations);
-    printf("f(x): %.10f\n", f(root));
+    printf("f(x): %.10f\n", func(root));
 
     return 0;
 }
