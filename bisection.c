@@ -7,21 +7,30 @@ double f(double x) {
 }
 
 double bisection(double a, double b, double eps, int *iterations) {
-    double c = (a + b) / 2;
+    double c;
 
     *iterations = 0;
 
-    while (fabs(f(c)) > eps) {
+    printf("\n========================================\n");
+    printf("Bisection method\n");
+    printf("========================================\n\n");
+
+    while (1) {
+        c = (a + b) / 2;
+
         (*iterations)++;
+
+        printf("%2d iter: a = %14.10f  b = %14.10f  c = %14.10f  f(c) = %14.10f\n",
+                                *iterations, a, b, c, f(c));
+
+        if (fabs(f(c)) <= eps) {
+            return c;
+        }
 
         if (f(a) * f(c) < 0) {
             b = c;
         } else {
             a = c;
         }
-
-        c = (a + b) / 2;
     }
-
-    return c;
 }
