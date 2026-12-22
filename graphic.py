@@ -19,6 +19,9 @@ mn=[x[0],y[0]]
 for i in range(len(x)):
     if abs(mn[1])>abs(y[i]): mn=[x[i],y[i]]
 
-plt.plot(mn[0],mn[1],marker="o")
+plt.plot([a,b],[func(a),func(b)],"o",color='green')
+plt.plot(mn[0],mn[1],"o",color='red')
+plt.text(mn[0]+0.5,mn[1]+0.5,f"x = {mn[0]}")
+
 plt.grid(True)
 plt.show()
